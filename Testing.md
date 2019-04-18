@@ -44,3 +44,33 @@ The constructor for Context isn't available to client code - instead, factory me
 
 ### Trig.Activation
 This class sets parameters so that you can activate or deactivate Actions and Handlers at will.  By default, this only works in Tests and results in a `Trig.Activation.CannotDeactivateException` if you try to deactivate anything outside of test code, but there is a custom metadata type where you can allow this to happen outside of tests.
+
+#### Static methods
+
+* `void Trig.Activation.reset()` - Resets Activation to defaults (all Actions inactive for tests; all Actions active for normal operations)
+* `void Trig.Activation.activate()` - Activates all Actions.  Useful in testing when the default is to deactivate all.
+* `void Trig.Activation.deactivate()` - Deactivates all Actions.
+* `void setActivationState(ActivationState newState)` - By inputting an `ActiveState` or `InactiveState` object (see below) as an argument, control Action activation in greater detail.
+
+### Trig.ActiveState
+This class allows finer-grained control of Actions, such that by default all Actions are active, but you can turn off certain ones or certain handlers.  This supports a [Fluent interface](https://en.wikipedia.org/wiki/Fluent_interface) so that you can chain methods easily.
+
+#### Constructor
+* Returns an ActivationState that represents that all Actions are active.  If put directly as the argument to `Trig.Activation.setActivationState(...)`, it produces the same effect as `Trig.Activation.activate()`.
+
+#### Instance methods
+* Activating and deactivating actions individually:
+  * `deactivateAction(String actionName)`
+  * `deactivateActions(Set<String> actionNames)`
+  * `reactivateAction(String actionName)`
+  * `reactivateActions(Set<String> actionNames)`
+  * **note** that reactivating actions only works for actions that have been deactivated using the `deactivateAction(s)` methods.  Actions that have been deactivated using other methods described below will remain inactive.
+* Activating and deactivating all actions on a handler:
+  * `deactivateAllActionsOn(SObjectType handledSObjectType)`
+  * `deactivateAllActionsOn(Set<SObjectType> handledSObjectTypes)`
+  * `reactivateHandler(SObjectType handledSObjectType)`
+  * These take SObjectTypes instead of instances of Handler itself as the SObjectType is considered the unique identifier for each handler.
+  * **`reactivateHandler(...)`** works for this form of deactivation as well as the "partial" deactivations listed below
+* Partially deactivating a handler:
+  * `deactivateAllOnHandlerExcept(SObjectType handledSObjectType, String actionName)` - deactivates the given handler('s SObjectType) except for one Action whose name is given in the second parameter.
+  * `deactivateAllOnHandlerExcept(SObjectType handledSObjectType, Set<String> actionNames)` - Same as above, but multiple Actions.

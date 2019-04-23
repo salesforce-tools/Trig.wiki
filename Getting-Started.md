@@ -33,7 +33,7 @@ Notice that:
 #### Create the Action
 Now that we've gotten most of the plumbing out of the way, let's get to the heart of the matter.  We need to update some Contacts.  Let's create `AccountNameContactUpdateAction.cls`:
 ```java
-public without sharing class AccountNameContactUpdateAction.cls implements Trig.Action {
+public without sharing class AccountNameContactUpdateAction implements Trig.Action {
 
     // Required by Trig.Action.  Sets some meta-info about this Action so that it can be organized
     // and called as intended by Trig.
@@ -116,8 +116,8 @@ public without sharing class AccountHandler extends Trig.Handler {
         return Account.SObjectType;
     }
 
-    public override List<Action> afterUpdate() {
-        return new List<Action> {
+    public override List<Trig.Action> afterUpdate() {
+        return new List<Trig.Action> {
             new AccountNameContactUpdateAction()
         };
     }

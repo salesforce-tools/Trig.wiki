@@ -12,7 +12,7 @@ As a quick primer on where I'm at with this, I have looked at [Hari Krishnan's t
 In my opinion, it's best to have a trigger framework that:
 * Organizes code into logical units rather than grouping them based on the object they happen to be on
 * Is easy to test (activate or deactivate various units of work at will)
-* Handles "recursion" well (I don't like calling it that but haven't found a better term for it) where you're calling a method twice for the same data
+* Handles "recursion" well (I don't like calling it that but haven't found a better term for it) where you're calling a method twice for the same data)
 * Hides its own internal complexity as well as possible, making client code as simple as possible
 
 This is a tall order, to be sure.  Hari Krishnan's framework is nice because it hides some complexity by convention over configuration, but makes some of the client code (in my opinion) more complex and trigger-focused than it ought to be.

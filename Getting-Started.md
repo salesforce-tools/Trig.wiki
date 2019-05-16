@@ -10,7 +10,7 @@ trigger Account on Account(before insert, after insert, before update, after upd
 }
 ```
 There are a few things to unpack here:
-* We have a Dispatcher, on which we are calling `run()`
+* We have a Dispatcher class, on which we are calling `run()`
 * We have AccountHandler(), which we haven't created yet.
 The first point is important to note: We don't call object handlers directly, we _dispatch_ them through Trig, so that Trig can figure out if the hander is active, if it should be called, which method should be called on it - all that is done inside Trig.
 Because of the second point, we can't save this yet, but leave it open for once we create the AccountHandler.
